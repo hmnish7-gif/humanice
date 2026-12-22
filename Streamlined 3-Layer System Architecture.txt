@@ -1,0 +1,29 @@
+The proposed CCCI framework is organized into three essential functional layers:
+
+```
++---------------------------------------------------------------------------------------------------+
+|                                CCCI 3-LAYER SYSTEM ARCHITECTURE                                   |
++---------------------------------------------------------------------------------------------------+
+|  [Layer 1: Context Ingestion &amp; Translation Engine]                                                |
+|  ├── Ingests Source Telemetry Metrics &amp; OpenTelemetry Call Graphs                                 |
+|  ├── Extracts Qualitative Human Rationale from ITSM Post-Mortems &amp; Tickets                        |
+|  └── Translates Provider-Specific Metadata into Provider-Neutral Causal Tuples T                  |
++---------------------------------------------------------------------------------------------------+
+                                                  │
+                                                  ▼
++---------------------------------------------------------------------------------------------------+
+|  [Layer 2: Intelligence &amp; Evaluation Core]                                                        |
+|  ├── Maintains Co-located Knowledge Store (Transferred History + Live Target Telemetry)            |
+|  ├── Defensive Intelligence: Diagnoses Failures via Historical Lesson Graph Spans                 |
+|  ├── Proactive Intelligence: Identifies Target-Native Architectural Optimizations                 |
+|  └── Adaptive Reference Engine: Supersedes Source Baselines Upon Validated Improvement            |
++---------------------------------------------------------------------------------------------------+
+                                                  │
+                                                  ▼
++---------------------------------------------------------------------------------------------------+
+|  [Layer 3: Governance &amp; Target Independence Manager]                                              |
+|  ├── Conducts Evaluations Strictly During Source-Offline Testing Windows (T_eval)                 |
+|  ├── Verifies Statistical Sample Sufficiency (N_eligible &gt;= N_min)                                |
+|  └── Computes SARR Metric ===&gt; Executes Phased Severance of Source Context Stream                 |
++---------------------------------------------------------------------------------------------------+
+```

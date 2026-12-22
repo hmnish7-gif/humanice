@@ -1,0 +1,6 @@
+## Central &amp; Supporting Research Questions
+
+* **Central Research Question (CQ)**: *Can transferring operational context—combining execution telemetry with human decision rationale—enable a target cloud environment to diagnose failures, optimize performance, evolve native baselines, and achieve operational independence from the source cloud?*
+* **RQ1 (Context Representation &amp; Human Rationale)**: How can quantitative cloud telemetry spans be combined with qualitative human decision rationale into provider-neutral causal graphs with provenance tracking?
+* **RQ2 (Adaptive Reference Evolution)**: Under what conditions should a target cloud update its operational reference baseline when target-native performance supersedes historical source benchmarks?
+* **RQ3 (Target Independence Governance)**: How can a self-sustaining anomaly resolution rate metric (SARR) govern the safe, phased severance of source context feeds?

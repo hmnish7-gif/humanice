@@ -1,0 +1,152 @@
+TARGET-CLOUD OPERATIONAL INDEPENDENCE
+EVALUATION FRAMEWORK
+
+Target-cloud operational independence is evaluated strictly during source-offline testing windows (T_eval), in which the continuous context mirroring feed from the source cloud is intentionally disabled to verify target self-sufficiency.
+
+
+A. INCIDENT POPULATION & SAMPLE SUFFICIENCY
+
+1. Let N_eligible be the total count of distinct, verifiable operational anomalies occurring within the target cloud during the observation window T_eval.
+
+2. Minimum Sample Requirement (N_min):
+
+   To prevent premature target independence declarations based on statistically insufficient data, independence cannot be evaluated or claimed if:
+
+   N_eligible < N_min
+
+   Here, N_min represents an illustrative minimum sample threshold parameter. For example:
+
+   N_min = 30
+
+
+B. METRIC DIRECTIONALITY, RESOURCE RANGES, AND FALLBACK BASELINES
+
+Let K_dir represent directional SLO/KPI metrics, and K_range represent resource-utilization metrics.
+
+1. Directional KPIs (k IN K_dir):
+
+   The directional coefficient d_k is defined as follows:
+
+   - d_k = +1 for metrics where higher values indicate better performance (e.g., throughput, availability, and request success rate).
+
+   - d_k = -1 for metrics where lower values indicate better performance (e.g., P99 latency, error rate, and queue depth).
+
+   The acceptable regression tolerance is represented by:
+
+   delta_k >= 0
+
+2. Resource Utilization KPIs (m IN K_range):
+
+   Resource-utilization metrics, such as CPU or memory utilization, do not possess a fixed monotonic direction.
+
+   For example, lower CPU utilization is not universally better, as it may indicate an idle or over-provisioned cluster.
+
+   These metrics are evaluated against an acceptable target range defined by service objectives:
+
+   [KPI_min^(m), KPI_max^(m)]
+
+   For example, CPU utilization may be required to remain between 20% and 75% to avoid saturation while preventing excessive idle-resource waste.
+
+   The acceptable range-boundary tolerance is represented by:
+
+   epsilon_m >= 0
+
+3. Handling Missing Baselines:
+
+   If pre-anomaly target baselines (KPI_pre,i^(k)) are absent, such as in cold-start services, the framework dynamically falls back to explicit SLO Contract Bounds defined in the target service agreement.
+
+   The fallback reference is:
+
+   KPI_SLO^(k)
+
+   This ensures that KPI evaluation remains possible even when historical pre-anomaly target measurements are unavailable.
+
+
+C. HUMAN INTERVENTION FLAG
+
+Let H_i IN {0, 1} be the independent human intervention flag, recorded separately to track manual engineer overrides.
+
+The flag is defined as follows:
+
+   H_i = 1 : Human engineers intervened in the incident resolution.
+
+   H_i = 0 : The incident was remediated autonomously by target-native intelligence.
+
+This flag independently records human involvement in the resolution process.
+
+
+D. SELF-SUSTAINING RESOLUTION CONDITION & SARR FORMULA
+
+An incident resolution is classified as a Self-Sustaining Target Resolution (S_i = 1) if and only if all the following conditions are satisfied:
+
+1. The incident was resolved within the applicable SLA time limits (R_i = 1).
+
+2. No human intervention occurred (H_i = 0).
+
+3. Directional SLO tolerances were satisfied.
+
+4. Resource utilization remained within acceptable target ranges.
+
+The Self-Sustaining Target Resolution indicator is mathematically defined as:
+
+S_i = R_i * (1 - H_i)
+      * PRODUCT over k IN K_dir of:
+
+      I( d_k * (KPI_post,i^(k) - KPI_pre,i^(k)) >= -delta_k )
+
+      * PRODUCT over m IN K_range of:
+
+      I( KPI_min^(m) - epsilon_m
+         <= KPI_post,i^(m)
+         <= KPI_max^(m) + epsilon_m )
+
+Where:
+
+- S_i = 1 indicates a successful self-sustaining target resolution.
+- S_i = 0 indicates that one or more required conditions were not satisfied.
+- R_i is the SLA-compliant resolution indicator.
+- H_i is the human intervention flag.
+- I(condition) is the indicator function, which evaluates to 1 when the specified condition is true and 0 otherwise.
+- PRODUCT denotes multiplication across all metrics belonging to the respective metric set.
+
+The Self-Sustaining Anomaly Resolution Rate (SARR) is defined as:
+
+SARR = [SUM(i = 1 to N_eligible) S_i] / N_eligible
+
+Subject to the minimum sample sufficiency condition:
+
+N_eligible >= N_min
+
+SARR represents the proportion of eligible operational anomalies that were successfully resolved through autonomous, target-native intelligence while satisfying the defined SLA, directional KPI, and resource-utilization requirements.
+
+
+E. TARGET INDEPENDENCE CRITERION
+
+Target-cloud operational independence is declared if and only if both the sample sufficiency condition and the SARR threshold condition are satisfied.
+
+The mathematical independence criterion is:
+
+Independence Claimed IFF:
+
+(N_eligible >= N_min) AND (SARR >= theta_SARR)
+
+Where:
+
+- N_eligible = Total number of eligible operational anomalies.
+- N_min = Minimum required incident sample size.
+- SARR = Self-Sustaining Anomaly Resolution Rate.
+- theta_SARR = Minimum acceptable SARR threshold.
+
+Illustrative Parameter Values:
+
+N_min = 30
+
+theta_SARR = 0.85
+
+Therefore, target-cloud operational independence can only be claimed when:
+
+1. At least 30 distinct and verifiable operational anomalies have been observed during the source-offline evaluation window.
+
+2. At least 85% of eligible anomalies have achieved self-sustaining autonomous resolution while satisfying all defined operational conditions.
+
+END OF FRAMEWORK

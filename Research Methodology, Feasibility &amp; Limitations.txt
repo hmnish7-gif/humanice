@@ -1,0 +1,18 @@
+A. Non-Empirical Conceptual Methodology
+
+This research is structured as a non-empirical conceptual framework supported by a systematic literature review. Unimplemented components, numerical parameters (such as theta_SARR = 0.85), and theoretical capabilities are designated as proposed research hypotheses to be evaluated in future implementation testbeds.
+
+
+B. Feasibility & Operational Challenges
+
+(i) Semantic Heterogeneity:
+
+Mapping provider-specific telemetry schemas (e.g., AWS CloudWatch to Azure Monitor) requires standardizing on intermediate provider-neutral data models.
+
+(ii) Data Privacy & Security:
+
+Transferring operational history containing diagnostic logs requires payload scrubbing, data-minimization, and encryption to prevent leaking sensitive security configurations.
+
+(iii) Contextual Drift & Poisoning:
+
+Misleading or non-repeatable performance spikes must be filtered by multi-metric validation before updating adaptive reference baselines.

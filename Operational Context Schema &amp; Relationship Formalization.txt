@@ -1,0 +1,81 @@
+A. CAUSAL CONTEXT TUPLE SCHEMA
+
+Operational context is represented as a structured, directed causal context tuple, denoted by T:
+
+T = <E_sig, H_trace, R_human, A_action, O_outcome, P_prov>
+
+Tuple Element Definitions:
+
+1. E_sig (Event Signature):
+   A quantitative metric anomaly vector or log-pattern signature representing a change in the operational state of a system.
+
+2. H_trace (Execution Trace / Evidence):
+   A distributed request call graph capturing service dependencies, execution paths, and associated latency information.
+
+3. R_human (Human Decision Rationale):
+   Extracted natural-language engineering intent explaining why a specific diagnosis, remediation strategy, or operational trade-off was selected over alternative options.
+
+4. A_action (Executed Action):
+   A configuration change, script execution, infrastructure adjustment, or other remediation action implemented to resolve the identified operational event.
+
+5. O_outcome (Measured Outcome):
+   Post-action telemetry metrics used to record the extent of problem resolution and identify any secondary system effects or unintended consequences.
+
+6. P_prov (Provenance Metadata):
+   A provenance record containing the following attributes to track the lineage, origin, and verification status of the associated operational knowledge:
+
+   P_prov = {
+       System_URI,
+       Ticket_ID,
+       Author,
+       Timestamp,
+       Commit_Hash,
+       V_status
+   }
+
+
+B. DISTINGUISHING OBSERVATIONAL CORRELATION FROM VALIDATED CAUSATION
+
+1. Observational Correlation:
+
+   The relationship between E_sig (Event Signature) and H_trace (Execution Trace / Evidence) captures statistical co-occurrence and temporal correlation across telemetry signals.
+
+   This relationship identifies potentially relevant associations between operational anomalies and distributed execution behavior. However, such correlations alone do not establish a causal relationship.
+
+2. Validated Causation and Human Rationale:
+
+   The relationships connecting R_human (Human Decision Rationale), A_action (Executed Action), and O_outcome (Measured Outcome) represent established causal relationships validated through human diagnostic reasoning or formal causal inference analysis.
+
+   These relationships provide the reasoning behind the selected remediation action and establish the evidential basis for associating that action with the observed outcome.
+
+3. Outcome Verification:
+
+   O_outcome (Measured Outcome) captures post-action telemetry to evaluate whether the executed action successfully resolved the original anomaly represented by E_sig.
+
+   Verification involves comparing pre-action and post-action system behavior to determine whether the expected improvement occurred and whether any secondary adverse effects were introduced.
+
+4. Verification Status Tag:
+
+   An explicit categorical verification tag, V_status, is maintained within the provenance metadata to distinguish the reliability and validation level of the extracted operational knowledge.
+
+   V_status belongs to the following categorical set:
+
+   V_status IN {
+       Verified_Human,
+       Auto_Generated,
+       Unverified
+   }
+
+   The categories are defined as follows:
+
+   - Verified_Human:
+     Rationale and associated causal relationships have been reviewed and validated by a human engineering expert.
+
+   - Auto_Generated:
+     The rationale or causal relationship has been generated automatically through an automated extraction or inference process but has not necessarily undergone human validation.
+
+   - Unverified:
+     The extracted rationale or inferred causal relationship has not yet been validated through human review or sufficient causal evidence.
+
+
+END OF SCHEMA
